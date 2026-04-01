@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tedu.vehicle.dao.GeoFenceCarMapper">
+  <resultMap id="BaseResultMap" type="com.tedu.vehicle.pojo.model.GeoFenceCar">
+      <id column="id" property="id" />
+      <result column="license_id" property="licenseid" />
+      <result column="vehicle_brand" property="vehiclebrand" />
+      <result column="license_plate" property="licenseplate" />
+      <result column="vehicle_type" property="vehicleType" />
+      <result column="fence_id" property="fenceid" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+  id,license_id,vehicle_brand,license_plate,vehicle_type,fence_id
+  </sql>
+
+   <select id="carInfoListSelect" parameterType="java.lang.String" resultMap="BaseResultMap">
+   select
+   <include refid="Base_Column_List" />
+   from vehicle_fence_relation
+   where id = #{id}
+ </select>
+    <select id="carIDList" parameterType="java.lang.String" resultType="java.lang.String">
+        select
+        license_id
+        from vehicle_fence_relation
+        where id = #{id}
+    </select>
+
+    <select id="geoCarQuery" parameterType="com.tedu.vehicle.pojo.request.queryDto.GeoFenceCarQueryDto" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from vehicle_fence_relation
+        <where>
+        <if test="id != null and id != ''">
+            id = #{id}
+        </if>
+        <if test="vehicleType != null and vehicleType != ''">
+            and vehicle_type = #{vehicleType}
+        </if>
+        </where>
+    </select>
+
+
+  <insert id="insertGeoCar"  parameterType="Map">
+    INSERT INTO vehicle_fence_relation (id,license_id,vehicle_brand,license_plate,vehicle_type,fence_id) VALUES
+      <foreach collection="list" item="item" separator=",">
+          (#{item.id},#{item.license_id},#{item.vehiclebrand},#{item.licenseplate},#{item.vehicletype},#{item.fence_id})
+      </foreach>
+  </insert>
+
+ <update id="updateVehicleInfo" parameterType="Map" >
+    UPDATE vehicle_fence_relation
+    SET vehicle_brand = #{vehiclebrand},
+    license_plate = #{licenseplate},
+    vehicle_type = #{vehicletype}
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteVehicleInfo"  parameterType="java.lang.String">
+    DELETE FROM vehicle_fence_relation WHERE license_id = #{licenseid}
+</delete>
+
+    <select id="selectByLicenseid" parameterType="java.lang.String" resultType="java.lang.String">
+        select
+        id
+        from vehicle_fence_relation
+        where license_id = #{licenseid}
+    </select>
+
+
+</mapper>

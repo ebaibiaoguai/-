@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="93px" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="0" y1="46.5" x2="18" y2="46.5" id="LinearGradient1535">
+      <stop id="Stop1536" stop-color="#178888" offset="0" />
+      <stop id="Stop1537" stop-color="#249a9c" offset="1" />
+    </linearGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="0" y1="46.5" x2="18" y2="46.5" id="LinearGradient1538">
+      <stop id="Stop1539" stop-color="#178888" offset="0" />
+      <stop id="Stop1540" stop-color="#249a9c" offset="1" />
+    </linearGradient>
+    <mask fill="white" id="clip1541">
+      <path d="M 4 13  C 0.366155964459267 6.91615596445899  0.25 0.5  0.25 0.5  L 0.25 67.5  C 0.25 67.5  0.53453458426884 74.5919385127261  5.25 81.5  C 10.233583031747 88.8008483733952  17.75 92.75  17.75 92.75  L 17.75 26.75  C 17.75 26.75  9.41452941601528 22.0650980533853  4 13  Z " fill-rule="evenodd" />
+    </mask>
+  </defs>
+  <g transform="matrix(1 0 0 1 -1486 -313 )">
+    <path d="M 4 13  C 0.366155964459267 6.91615596445899  0.25 0.5  0.25 0.5  L 0.25 67.5  C 0.25 67.5  0.53453458426884 74.5919385127261  5.25 81.5  C 10.233583031747 88.8008483733952  17.75 92.75  17.75 92.75  L 17.75 26.75  C 17.75 26.75  9.41452941601528 22.0650980533853  4 13  Z " fill-rule="nonzero" fill="url(#LinearGradient1535)" stroke="none" transform="matrix(1 0 0 1 1486 313 )" />
+    <path d="M 4 13  C 0.366155964459267 6.91615596445899  0.25 0.5  0.25 0.5  L 0.25 67.5  C 0.25 67.5  0.53453458426884 74.5919385127261  5.25 81.5  C 10.233583031747 88.8008483733952  17.75 92.75  17.75 92.75  L 17.75 26.75  C 17.75 26.75  9.41452941601528 22.0650980533853  4 13  Z " stroke-width="2" stroke="url(#LinearGradient1538)" fill="none" transform="matrix(1 0 0 1 1486 313 )" mask="url(#clip1541)" />
+  </g>
+</svg>

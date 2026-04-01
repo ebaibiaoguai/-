@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tedu.vehicle.dao.VehicleChargingContractMapper">
+    <resultMap id="BaseResultMap" type="com.tedu.vehicle.pojo.model.VehicleChargingContract">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="contract_no" jdbcType="VARCHAR" property="contractNo"/>
+        <result column="duration" jdbcType="INTEGER" property="duration"/>
+        <result column="sign_time" jdbcType="TIMESTAMP" property="signTime"/>
+        <result column="service_price" jdbcType="DOUBLE" property="servicePrice"/>
+        <result column="cooperative_a" jdbcType="VARCHAR" property="cooperativeA"/>
+        <result column="cooperative_b" jdbcType="VARCHAR" property="cooperativeB"/>
+        <result column="contact_person" jdbcType="VARCHAR" property="contactPerson"/>
+        <result column="contact_phone" jdbcType="VARCHAR" property="contactPhone"/>
+        <result column="contract_url" jdbcType="VARCHAR" property="contractUrl"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, contract_no, duration, sign_time, service_price, cooperative_a, cooperative_b, 
+    contact_person, contact_phone, contract_url, create_time, update_time
+  </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from vehicle_charging_contract
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from vehicle_charging_contract
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+    <insert id="insert" parameterType="com.tedu.vehicle.pojo.model.VehicleChargingContract">
+    insert into vehicle_charging_contract (id, contract_no, duration,
+      sign_time, service_price, cooperative_a, 
+      cooperative_b, contact_person, contact_phone, 
+      contract_url, create_time, update_time
+      )
+    values (#{id,jdbcType=INTEGER}, #{contractNo,jdbcType=VARCHAR}, #{duration,jdbcType=INTEGER}, 
+      #{signTime,jdbcType=TIMESTAMP}, #{servicePrice,jdbcType=DOUBLE}, #{cooperativeA,jdbcType=VARCHAR}, 
+      #{cooperativeB,jdbcType=VARCHAR}, #{contactPerson,jdbcType=VARCHAR}, #{contactPhone,jdbcType=VARCHAR}, 
+      #{contractUrl,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+    <insert id="insertSelective" parameterType="com.tedu.vehicle.pojo.model.VehicleChargingContract">
+        insert into vehicle_charging_contract
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="contractNo != null">
+                contract_no,
+            </if>
+            <if test="duration != null">
+                duration,
+            </if>
+            <if test="signTime != null">
+                sign_time,
+            </if>
+            <if test="servicePrice != null">
+                service_price,
+            </if>
+            <if test="cooperativeA != null">
+                cooperative_a,
+            </if>
+            <if test="cooperativeB != null">
+                cooperative_b,
+            </if>
+            <if test="contactPerson != null">
+                contact_person,
+            </if>
+            <if test="contactPhone != null">
+                contact_phone,
+            </if>
+            <if test="contractUrl != null">
+                contract_url,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="updateTime != null">
+                update_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="contractNo != null">
+                #{contractNo,jdbcType=VARCHAR},
+            </if>
+            <if test="duration != null">
+                #{duration,jdbcType=INTEGER},
+            </if>
+            <if test="signTime != null">
+                #{signTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="servicePrice != null">
+                #{servicePrice,jdbcType=DOUBLE},
+            </if>
+            <if test="cooperativeA != null">
+                #{cooperativeA,jdbcType=VARCHAR},
+            </if>
+            <if test="cooperativeB != null">
+                #{cooperativeB,jdbcType=VARCHAR},
+            </if>
+            <if test="contactPerson != null">
+                #{contactPerson,jdbcType=VARCHAR},
+            </if>
+            <if test="contactPhone != null">
+                #{contactPhone,jdbcType=VARCHAR},
+            </if>
+            <if test="contractUrl != null">
+                #{contractUrl,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.tedu.vehicle.pojo.model.VehicleChargingContract">
+        update vehicle_charging_contract
+        <set>
+            <if test="contractNo != null">
+                contract_no = #{contractNo,jdbcType=VARCHAR},
+            </if>
+            <if test="duration != null">
+                duration = #{duration,jdbcType=INTEGER},
+            </if>
+            <if test="signTime != null">
+                sign_time = #{signTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="servicePrice != null">
+                service_price = #{servicePrice,jdbcType=DOUBLE},
+            </if>
+            <if test="cooperativeA != null">
+                cooperative_a = #{cooperativeA,jdbcType=VARCHAR},
+            </if>
+            <if test="cooperativeB != null">
+                cooperative_b = #{cooperativeB,jdbcType=VARCHAR},
+            </if>
+            <if test="contactPerson != null">
+                contact_person = #{contactPerson,jdbcType=VARCHAR},
+            </if>
+            <if test="contactPhone != null">
+                contact_phone = #{contactPhone,jdbcType=VARCHAR},
+            </if>
+            <if test="contractUrl != null">
+                contract_url = #{contractUrl,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.tedu.vehicle.pojo.model.VehicleChargingContract">
+    update vehicle_charging_contract
+    set contract_no = #{contractNo,jdbcType=VARCHAR},
+      duration = #{duration,jdbcType=INTEGER},
+      sign_time = #{signTime,jdbcType=TIMESTAMP},
+      service_price = #{servicePrice,jdbcType=DOUBLE},
+      cooperative_a = #{cooperativeA,jdbcType=VARCHAR},
+      cooperative_b = #{cooperativeB,jdbcType=VARCHAR},
+      contact_person = #{contactPerson,jdbcType=VARCHAR},
+      contact_phone = #{contactPhone,jdbcType=VARCHAR},
+      contract_url = #{contractUrl,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+
+
+    <insert id="batchInsert" parameterType="list">
+        insert into vehicle_charging_contract (id, contract_no, duration, sign_time, service_price, cooperative_a,
+        cooperative_b, contact_person,
+        contact_phone, contract_url, create_time, update_time) values
+        <foreach collection="list" item="model" separator=",">
+            (#{model.id,jdbcType=INTEGER}, #{model.contractNo,jdbcType=VARCHAR}, #{model.duration,jdbcType=INTEGER},
+            #{model.signTime,jdbcType=TIMESTAMP},
+            #{model.servicePrice,jdbcType=DOUBLE}, #{model.cooperativeA,jdbcType=VARCHAR},
+            #{model.cooperativeB,jdbcType=VARCHAR},
+            #{model.contactPerson,jdbcType=VARCHAR}, #{model.contactPhone,jdbcType=VARCHAR},
+            #{model.contractUrl,jdbcType=VARCHAR},
+            #{model.createTime,jdbcType=TIMESTAMP}, #{model.updateTime,jdbcType=TIMESTAMP})
+        </foreach>
+    </insert>
+
+    <select id="selectByCondition" parameterType="com.tedu.vehicle.pojo.request.queryDto.VehicleChargingContractQueryDTO"
+            resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from vehicle_charging_contract
+        <where>
+            <if test="startTime != null">
+                <![CDATA[AND sign_time >= #{startTime,jdbcType=TIMESTAMP}]]>
+            </if>
+            <if test="endTime != null">
+                <![CDATA[AND sign_time <= #{endTime,jdbcType=TIMESTAMP}]]>
+            </if>
+            <if test="contractNo != null and contractNo !=''">
+                AND contract_no = #{contractNo,jdbcType=VARCHAR}
+            </if>
+            <if test="cooperativeA != null and cooperativeA != ''">
+                AND cooperative_a = #{cooperativeA,jdbcType=VARCHAR}
+            </if>
+            <if test="contactPerson != null and contactPerson != ''">
+                AND contact_phone = #{contactPerson,jdbcType=VARCHAR}
+            </if>
+        </where>
+    </select>
+
+</mapper>

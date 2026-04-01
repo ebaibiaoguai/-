@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="5px" height="3px" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="2.5" y1="0" x2="2.5" y2="3" id="LinearGradient922">
+      <stop id="Stop923" stop-color="#66ffff" offset="0" />
+      <stop id="Stop924" stop-color="#0066ff" offset="1" />
+    </linearGradient>
+    <mask fill="white" id="clip925">
+      <path d="M 0.625 2.5  C 0.625 2.5  0.625 0.5  0.625 0.5  C 0.625 0.5  4.375 2.5  4.375 2.5  C 4.375 2.5  0.625 2.5  0.625 2.5  Z " fill-rule="evenodd" />
+    </mask>
+  </defs>
+  <g transform="matrix(1 0 0 1 -1116 -818 )">
+    <path d="M 0.625 2.5  C 0.625 2.5  0.625 0.5  0.625 0.5  C 0.625 0.5  4.375 2.5  4.375 2.5  C 4.375 2.5  0.625 2.5  0.625 2.5  Z " fill-rule="nonzero" fill="#ffffff" stroke="none" fill-opacity="0" transform="matrix(1 0 0 1 1116 818 )" />
+    <path d="M 0.625 2.5  C 0.625 2.5  0.625 0.5  0.625 0.5  C 0.625 0.5  4.375 2.5  4.375 2.5  C 4.375 2.5  0.625 2.5  0.625 2.5  Z " stroke-width="2" stroke="url(#LinearGradient922)" fill="none" transform="matrix(1 0 0 1 1116 818 )" mask="url(#clip925)" />
+  </g>
+</svg>

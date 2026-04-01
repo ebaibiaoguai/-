@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tedu.vehicle.dao.VehicleOrderMapper">
+  <resultMap id="BaseResultMap" type="com.tedu.vehicle.pojo.model.VehicleOrder">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="bill_no" jdbcType="VARCHAR" property="billNo" />
+    <result column="user_id" jdbcType="INTEGER" property="userId" />
+    <result column="charge_time" jdbcType="INTEGER" property="chargeTime" />
+    <result column="elect_price" jdbcType="DOUBLE" property="electPrice" />
+    <result column="status" jdbcType="INTEGER" property="status" />
+    <result column="total_cost" jdbcType="DOUBLE" property="totalCost" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, bill_no, user_id, charge_time, elect_price, status, total_cost, create_time, 
+    update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from vehicle_order
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from vehicle_order
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.tedu.vehicle.pojo.model.VehicleOrder">
+    insert into vehicle_order (id, bill_no, user_id, 
+      charge_time, elect_price, status, 
+      total_cost, create_time, update_time
+      )
+    values (#{id,jdbcType=INTEGER}, #{billNo,jdbcType=VARCHAR}, #{userId,jdbcType=INTEGER}, 
+      #{chargeTime,jdbcType=INTEGER}, #{electPrice,jdbcType=DOUBLE}, #{status,jdbcType=INTEGER}, 
+      #{totalCost,jdbcType=DOUBLE}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.tedu.vehicle.pojo.model.VehicleOrder">
+    insert into vehicle_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="billNo != null">
+        bill_no,
+      </if>
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="chargeTime != null">
+        charge_time,
+      </if>
+      <if test="electPrice != null">
+        elect_price,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="totalCost != null">
+        total_cost,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="billNo != null">
+        #{billNo,jdbcType=VARCHAR},
+      </if>
+      <if test="userId != null">
+        #{userId,jdbcType=INTEGER},
+      </if>
+      <if test="chargeTime != null">
+        #{chargeTime,jdbcType=INTEGER},
+      </if>
+      <if test="electPrice != null">
+        #{electPrice,jdbcType=DOUBLE},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="totalCost != null">
+        #{totalCost,jdbcType=DOUBLE},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.tedu.vehicle.pojo.model.VehicleOrder">
+    update vehicle_order
+    <set>
+      <if test="billNo != null">
+        bill_no = #{billNo,jdbcType=VARCHAR},
+      </if>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=INTEGER},
+      </if>
+      <if test="chargeTime != null">
+        charge_time = #{chargeTime,jdbcType=INTEGER},
+      </if>
+      <if test="electPrice != null">
+        elect_price = #{electPrice,jdbcType=DOUBLE},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="totalCost != null">
+        total_cost = #{totalCost,jdbcType=DOUBLE},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.tedu.vehicle.pojo.model.VehicleOrder">
+    update vehicle_order
+    set bill_no = #{billNo,jdbcType=VARCHAR},
+      user_id = #{userId,jdbcType=INTEGER},
+      charge_time = #{chargeTime,jdbcType=INTEGER},
+      elect_price = #{electPrice,jdbcType=DOUBLE},
+      status = #{status,jdbcType=INTEGER},
+      total_cost = #{totalCost,jdbcType=DOUBLE},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+
+  <select id="selectByCondition" parameterType="com.tedu.vehicle.pojo.request.queryDto.VehicleOrderQueryDTO" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM vehicle_order
+    <where>
+      <if test="startTime != null">
+        <![CDATA[AND create_time >= #{startTime,jdbcType=TIMESTAMP}]]>
+      </if>
+      <if test="endTime != null">
+        <![CDATA[AND create_time <= #{endTime,jdbcType=TIMESTAMP}]]>
+      </if>
+      <if test="statusList != null and statusList.size() != 0">
+        AND STATUS IN
+        <foreach item='status' collection='statusList' open='(' separator=',' close=')' >
+          #{status}
+        </foreach>
+      </if>
+    </where>
+  </select>
+
+
+  <insert id="batchInsert" parameterType="list">
+    insert into vehicle_order (bill_no, user_id, charge_time, elect_price, STATUS, total_cost, create_time,update_time) VALUES
+    <foreach collection="list" item="model"  separator=",">
+      (#{model.billNo,jdbcType=VARCHAR}, #{model.userId,jdbcType=INTEGER},
+      #{model.chargeTime,jdbcType=INTEGER}, #{model.electPrice,jdbcType=DOUBLE}, #{model.status,jdbcType=INTEGER},
+      #{model.totalCost,jdbcType=DOUBLE}, #{model.createTime,jdbcType=TIMESTAMP}, #{model.updateTime,jdbcType=TIMESTAMP})
+    </foreach>
+  </insert>
+</mapper>

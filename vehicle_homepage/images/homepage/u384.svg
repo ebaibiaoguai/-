@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="5px" height="5px" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="2.5" y1="0" x2="2.5" y2="5" id="LinearGradient1162">
+      <stop id="Stop1163" stop-color="#66ffff" offset="0" />
+      <stop id="Stop1164" stop-color="#0066ff" offset="1" />
+    </linearGradient>
+    <mask fill="white" id="clip1165">
+      <path d="M 3.125 3.125  C 3.125 3.125  3.125 0.625  3.125 0.625  C 3.125 0.625  4.375 3.125  4.375 3.125  C 4.375 3.125  0.625 4.375  0.625 4.375  C 0.625 4.375  0.625 0.625  0.625 0.625  C 0.625 0.625  3.125 3.125  3.125 3.125  Z " fill-rule="evenodd" />
+    </mask>
+  </defs>
+  <g transform="matrix(1 0 0 1 -1124 -689 )">
+    <path d="M 3.125 3.125  C 3.125 3.125  3.125 0.625  3.125 0.625  C 3.125 0.625  4.375 3.125  4.375 3.125  C 4.375 3.125  0.625 4.375  0.625 4.375  C 0.625 4.375  0.625 0.625  0.625 0.625  C 0.625 0.625  3.125 3.125  3.125 3.125  Z " fill-rule="nonzero" fill="#ffffff" stroke="none" fill-opacity="0" transform="matrix(1 0 0 1 1124 689 )" />
+    <path d="M 3.125 3.125  C 3.125 3.125  3.125 0.625  3.125 0.625  C 3.125 0.625  4.375 3.125  4.375 3.125  C 4.375 3.125  0.625 4.375  0.625 4.375  C 0.625 4.375  0.625 0.625  0.625 0.625  C 0.625 0.625  3.125 3.125  3.125 3.125  Z " stroke-width="2" stroke-dasharray="1,1" stroke="url(#LinearGradient1162)" fill="none" transform="matrix(1 0 0 1 1124 689 )" mask="url(#clip1165)" />
+  </g>
+</svg>

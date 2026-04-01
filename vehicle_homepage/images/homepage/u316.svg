@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="11px" height="13px" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="5.5" y1="0" x2="5.5" y2="13" id="LinearGradient993">
+      <stop id="Stop994" stop-color="#66ffff" offset="0" />
+      <stop id="Stop995" stop-color="#0066ff" offset="1" />
+    </linearGradient>
+    <mask fill="white" id="clip996">
+      <path d="M 10.45 0.590909090909122  C 10.45 0.590909090909122  0.549999999999955 12.4090909090909  0.549999999999955 12.4090909090909  C 0.549999999999955 12.4090909090909  10.45 0.590909090909122  10.45 0.590909090909122  Z " fill-rule="evenodd" />
+    </mask>
+  </defs>
+  <g transform="matrix(1 0 0 1 -1089 -913 )">
+    <path d="M 10.45 0.590909090909122  C 10.45 0.590909090909122  0.549999999999955 12.4090909090909  0.549999999999955 12.4090909090909  C 0.549999999999955 12.4090909090909  10.45 0.590909090909122  10.45 0.590909090909122  Z " fill-rule="nonzero" fill="#ffffff" stroke="none" fill-opacity="0" transform="matrix(1 0 0 1 1089 913 )" />
+    <path d="M 10.45 0.590909090909122  C 10.45 0.590909090909122  0.549999999999955 12.4090909090909  0.549999999999955 12.4090909090909  C 0.549999999999955 12.4090909090909  10.45 0.590909090909122  10.45 0.590909090909122  Z " stroke-width="2" stroke="url(#LinearGradient993)" fill="none" transform="matrix(1 0 0 1 1089 913 )" mask="url(#clip996)" />
+  </g>
+</svg>

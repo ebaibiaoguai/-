@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="27px" height="86px" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="0" y1="43" x2="27" y2="43" id="LinearGradient1542">
+      <stop id="Stop1543" stop-color="#91f3ea" offset="0" />
+      <stop id="Stop1544" stop-color="#1c9397" offset="1" />
+    </linearGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" x1="0" y1="43" x2="27" y2="43" id="LinearGradient1545">
+      <stop id="Stop1546" stop-color="#0f808b" offset="0" />
+      <stop id="Stop1547" stop-color="#1c9397" offset="1" />
+    </linearGradient>
+    <mask fill="white" id="clip1548">
+      <path d="M 0.142857142857338 66  L 0.142857142857338 0  L 27 18.8571428571429  L 27 85.1428571428571  L 0.142857142857338 66  Z " fill-rule="evenodd" />
+    </mask>
+  </defs>
+  <g transform="matrix(1 0 0 1 -1558 -269 )">
+    <path d="M 0.142857142857338 66  L 0.142857142857338 0  L 27 18.8571428571429  L 27 85.1428571428571  L 0.142857142857338 66  Z " fill-rule="nonzero" fill="url(#LinearGradient1542)" stroke="none" transform="matrix(1 0 0 1 1558 269 )" />
+    <path d="M 0.142857142857338 66  L 0.142857142857338 0  L 27 18.8571428571429  L 27 85.1428571428571  L 0.142857142857338 66  Z " stroke-width="2" stroke="url(#LinearGradient1545)" fill="none" transform="matrix(1 0 0 1 1558 269 )" mask="url(#clip1548)" />
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tedu.vehicle.dao.WarningRecordMapper">
+  <resultMap id="BaseResultMap" type="com.tedu.vehicle.pojo.model.WarningRecord">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="alarm_type" jdbcType="VARCHAR" property="alarmType" />
+    <result column="alarm_time" jdbcType="DATETIME" property="alarmTime" />
+    <result column="alarm_location" jdbcType="VARCHAR" property="alarmLocation" />
+    <result column="alarm_place" jdbcType="VARCHAR" property="alarmPlace" />
+    <result column="alarm_device" jdbcType="VARCHAR" property="alarmDevice" />
+    <result column="geo_fence_no" jdbcType="VARCHAR" property="geoFenceNo" />
+    <result column="geo_fence_name" jdbcType="VARCHAR" property="geoFenceName" />
+    <result column="geo_fence_coordinate" jdbcType="VARCHAR" property="geoFenceCoordinate" />
+    <result column="vehicle_no" jdbcType="VARCHAR" property="vehicleNo" />
+    <result column="driver" jdbcType="VARCHAR" property="driver" />
+    <result column="alarm_level" jdbcType="TINYINT" property="alarmLevel" />
+    <result column="handle_method" jdbcType="VARCHAR" property="handleMethod" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+  id,alarm_type,alarm_time ,alarm_location,  alarm_place,alarm_device,geo_fence_no,geo_fence_name,geo_fence_coordinate,vehicle_no,driver,alarm_level,handle_method
+  </sql>
+
+
+  <select id="pageQuery" parameterType="com.tedu.vehicle.pojo.request.queryDto.WarningRecordQueryDto" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from alarm_info
+    where driver = #{driver}
+    AND alarmType = #{alarmType}
+  </select>
+
+
+</mapper>

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tedu.vehicle.dao.VehicleInsuranceMapper">
+  <resultMap id="BaseResultMap" type="com.tedu.vehicle.pojo.model.VehicleInsurance">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="policy_num" jdbcType="VARCHAR" property="policyNum" />
+    <result column="insurance_company" jdbcType="VARCHAR" property="insuranceCompany" />
+    <result column="insurance_fee" jdbcType="DOUBLE" property="insuranceFee" />
+    <result column="start_time" jdbcType="TIMESTAMP" property="startTime" />
+    <result column="insurance_period" jdbcType="INTEGER" property="insurancePeriod" />
+    <result column="applicant_id" jdbcType="INTEGER" property="applicantId" />
+    <result column="insured_id" jdbcType="INTEGER" property="insuredId" />
+    <result column="contact_person" jdbcType="VARCHAR" property="contactPerson" />
+    <result column="contact_phone" jdbcType="VARCHAR" property="contactPhone" />
+    <result column="vehicle_id" jdbcType="INTEGER" property="vehicleId" />
+    <result column="insurance_type" jdbcType="INTEGER" property="insuranceType" />
+    <result column="status" jdbcType="INTEGER" property="status" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, policy_num, insurance_company, insurance_fee, start_time, insurance_period, applicant_id, 
+    insured_id, contact_person, contact_phone, vehicle_id, insurance_type, status, create_time, 
+    update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from vehicle_insurance
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from vehicle_insurance
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.tedu.vehicle.pojo.model.VehicleInsurance">
+    insert into vehicle_insurance (id, policy_num, insurance_company, 
+      insurance_fee, start_time, insurance_period, 
+      applicant_id, insured_id, contact_person, 
+      contact_phone, vehicle_id, insurance_type, 
+      status, create_time, update_time
+      )
+    values (#{id,jdbcType=INTEGER}, #{policyNum,jdbcType=VARCHAR}, #{insuranceCompany,jdbcType=VARCHAR}, 
+      #{insuranceFee,jdbcType=DOUBLE}, #{startTime,jdbcType=TIMESTAMP}, #{insurancePeriod,jdbcType=INTEGER}, 
+      #{applicantId,jdbcType=INTEGER}, #{insuredId,jdbcType=INTEGER}, #{contactPerson,jdbcType=VARCHAR}, 
+      #{contactPhone,jdbcType=VARCHAR}, #{vehicleId,jdbcType=INTEGER}, #{insuranceType,jdbcType=INTEGER}, 
+      #{status,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.tedu.vehicle.pojo.model.VehicleInsurance">
+    insert into vehicle_insurance
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="policyNum != null">
+        policy_num,
+      </if>
+      <if test="insuranceCompany != null">
+        insurance_company,
+      </if>
+      <if test="insuranceFee != null">
+        insurance_fee,
+      </if>
+      <if test="startTime != null">
+        start_time,
+      </if>
+      <if test="insurancePeriod != null">
+        insurance_period,
+      </if>
+      <if test="applicantId != null">
+        applicant_id,
+      </if>
+      <if test="insuredId != null">
+        insured_id,
+      </if>
+      <if test="contactPerson != null">
+        contact_person,
+      </if>
+      <if test="contactPhone != null">
+        contact_phone,
+      </if>
+      <if test="vehicleId != null">
+        vehicle_id,
+      </if>
+      <if test="insuranceType != null">
+        insurance_type,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="policyNum != null">
+        #{policyNum,jdbcType=VARCHAR},
+      </if>
+      <if test="insuranceCompany != null">
+        #{insuranceCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="insuranceFee != null">
+        #{insuranceFee,jdbcType=DOUBLE},
+      </if>
+      <if test="startTime != null">
+        #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="insurancePeriod != null">
+        #{insurancePeriod,jdbcType=INTEGER},
+      </if>
+      <if test="applicantId != null">
+        #{applicantId,jdbcType=INTEGER},
+      </if>
+      <if test="insuredId != null">
+        #{insuredId,jdbcType=INTEGER},
+      </if>
+      <if test="contactPerson != null">
+        #{contactPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="contactPhone != null">
+        #{contactPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleId != null">
+        #{vehicleId,jdbcType=INTEGER},
+      </if>
+      <if test="insuranceType != null">
+        #{insuranceType,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.tedu.vehicle.pojo.model.VehicleInsurance">
+    update vehicle_insurance
+    <set>
+      <if test="policyNum != null">
+        policy_num = #{policyNum,jdbcType=VARCHAR},
+      </if>
+      <if test="insuranceCompany != null">
+        insurance_company = #{insuranceCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="insuranceFee != null">
+        insurance_fee = #{insuranceFee,jdbcType=DOUBLE},
+      </if>
+      <if test="startTime != null">
+        start_time = #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="insurancePeriod != null">
+        insurance_period = #{insurancePeriod,jdbcType=INTEGER},
+      </if>
+      <if test="applicantId != null">
+        applicant_id = #{applicantId,jdbcType=INTEGER},
+      </if>
+      <if test="insuredId != null">
+        insured_id = #{insuredId,jdbcType=INTEGER},
+      </if>
+      <if test="contactPerson != null">
+        contact_person = #{contactPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="contactPhone != null">
+        contact_phone = #{contactPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleId != null">
+        vehicle_id = #{vehicleId,jdbcType=INTEGER},
+      </if>
+      <if test="insuranceType != null">
+        insurance_type = #{insuranceType,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.tedu.vehicle.pojo.model.VehicleInsurance">
+    update vehicle_insurance
+    set policy_num = #{policyNum,jdbcType=VARCHAR},
+      insurance_company = #{insuranceCompany,jdbcType=VARCHAR},
+      insurance_fee = #{insuranceFee,jdbcType=DOUBLE},
+      start_time = #{startTime,jdbcType=TIMESTAMP},
+      insurance_period = #{insurancePeriod,jdbcType=INTEGER},
+      applicant_id = #{applicantId,jdbcType=INTEGER},
+      insured_id = #{insuredId,jdbcType=INTEGER},
+      contact_person = #{contactPerson,jdbcType=VARCHAR},
+      contact_phone = #{contactPhone,jdbcType=VARCHAR},
+      vehicle_id = #{vehicleId,jdbcType=INTEGER},
+      insurance_type = #{insuranceType,jdbcType=INTEGER},
+      status = #{status,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+
+
+  <select id="selectByCondition" parameterType="com.tedu.vehicle.pojo.request.queryDto.VehicleInsuranceQueryDTO" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from vehicle_insurance
+    <where>
+      <if test="insuranceCompany != null and insuranceCompany != ''">
+        and insurance_company = #{insuranceCompany,jdbcType=VARCHAR}
+      </if>
+      <if test="applicantName != null and applicantName != ''">
+        and applicant_id in (select id from vehicleUser where username = #{applicantName})
+      </if>
+      <if test="statusList != null and statusList.size() != 0">
+        and status in
+        <foreach item='status' collection='statusList' open='(' separator=',' close=')' >
+          #{status}
+        </foreach>
+      </if>
+    </where>
+  </select>
+</mapper>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tedu.vehicle.dao.VehicleInspectionMapper">
+  <resultMap id="BaseResultMap" type="com.tedu.vehicle.pojo.model.VehicleInspection">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="inspection_num" jdbcType="VARCHAR" property="inspectionNum" />
+    <result column="validiry_date" jdbcType="TIMESTAMP" property="validiryDate" />
+    <result column="inspection_year" jdbcType="INTEGER" property="inspectionYear" />
+    <result column="inspection_time" jdbcType="TIMESTAMP" property="inspectionTime" />
+    <result column="inspection_item" jdbcType="VARCHAR" property="inspectionItem" />
+    <result column="inspection_fee" jdbcType="DOUBLE" property="inspectionFee" />
+    <result column="inspection_addr" jdbcType="VARCHAR" property="inspectionAddr" />
+    <result column="vehicle_id" jdbcType="INTEGER" property="vehicleId" />
+    <result column="sender" jdbcType="INTEGER" property="sender" />
+    <result column="status" jdbcType="INTEGER" property="status" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, inspection_num, validiry_date, inspection_year, inspection_time, inspection_item, 
+    inspection_fee, inspection_addr, vehicle_id, sender, status, create_time, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from vehicle_inspection
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from vehicle_inspection
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.tedu.vehicle.pojo.model.VehicleInspection">
+    insert into vehicle_inspection (id, inspection_num, validiry_date, 
+      inspection_year, inspection_time, inspection_item, 
+      inspection_fee, inspection_addr, vehicle_id, 
+      sender, status, create_time, 
+      update_time)
+    values (#{id,jdbcType=INTEGER}, #{inspectionNum,jdbcType=VARCHAR}, #{validiryDate,jdbcType=TIMESTAMP}, 
+      #{inspectionYear,jdbcType=INTEGER}, #{inspectionTime,jdbcType=TIMESTAMP}, #{inspectionItem,jdbcType=VARCHAR}, 
+      #{inspectionFee,jdbcType=DOUBLE}, #{inspectionAddr,jdbcType=VARCHAR}, #{vehicleId,jdbcType=INTEGER}, 
+      #{sender,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.tedu.vehicle.pojo.model.VehicleInspection">
+    insert into vehicle_inspection
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="inspectionNum != null">
+        inspection_num,
+      </if>
+      <if test="validiryDate != null">
+        validiry_date,
+      </if>
+      <if test="inspectionYear != null">
+        inspection_year,
+      </if>
+      <if test="inspectionTime != null">
+        inspection_time,
+      </if>
+      <if test="inspectionItem != null">
+        inspection_item,
+      </if>
+      <if test="inspectionFee != null">
+        inspection_fee,
+      </if>
+      <if test="inspectionAddr != null">
+        inspection_addr,
+      </if>
+      <if test="vehicleId != null">
+        vehicle_id,
+      </if>
+      <if test="sender != null">
+        sender,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="inspectionNum != null">
+        #{inspectionNum,jdbcType=VARCHAR},
+      </if>
+      <if test="validiryDate != null">
+        #{validiryDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inspectionYear != null">
+        #{inspectionYear,jdbcType=INTEGER},
+      </if>
+      <if test="inspectionTime != null">
+        #{inspectionTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inspectionItem != null">
+        #{inspectionItem,jdbcType=VARCHAR},
+      </if>
+      <if test="inspectionFee != null">
+        #{inspectionFee,jdbcType=DOUBLE},
+      </if>
+      <if test="inspectionAddr != null">
+        #{inspectionAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleId != null">
+        #{vehicleId,jdbcType=INTEGER},
+      </if>
+      <if test="sender != null">
+        #{sender,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.tedu.vehicle.pojo.model.VehicleInspection">
+    update vehicle_inspection
+    <set>
+      <if test="inspectionNum != null">
+        inspection_num = #{inspectionNum,jdbcType=VARCHAR},
+      </if>
+      <if test="validiryDate != null">
+        validiry_date = #{validiryDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inspectionYear != null">
+        inspection_year = #{inspectionYear,jdbcType=INTEGER},
+      </if>
+      <if test="inspectionTime != null">
+        inspection_time = #{inspectionTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inspectionItem != null">
+        inspection_item = #{inspectionItem,jdbcType=VARCHAR},
+      </if>
+      <if test="inspectionFee != null">
+        inspection_fee = #{inspectionFee,jdbcType=DOUBLE},
+      </if>
+      <if test="inspectionAddr != null">
+        inspection_addr = #{inspectionAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleId != null">
+        vehicle_id = #{vehicleId,jdbcType=INTEGER},
+      </if>
+      <if test="sender != null">
+        sender = #{sender,jdbcType=INTEGER},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.tedu.vehicle.pojo.model.VehicleInspection">
+    update vehicle_inspection
+    set inspection_num = #{inspectionNum,jdbcType=VARCHAR},
+      validiry_date = #{validiryDate,jdbcType=TIMESTAMP},
+      inspection_year = #{inspectionYear,jdbcType=INTEGER},
+      inspection_time = #{inspectionTime,jdbcType=TIMESTAMP},
+      inspection_item = #{inspectionItem,jdbcType=VARCHAR},
+      inspection_fee = #{inspectionFee,jdbcType=DOUBLE},
+      inspection_addr = #{inspectionAddr,jdbcType=VARCHAR},
+      vehicle_id = #{vehicleId,jdbcType=INTEGER},
+      sender = #{sender,jdbcType=INTEGER},
+      status = #{status,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+
+  <select id="selectByCondition" parameterType="com.tedu.vehicle.pojo.request.queryDto.VehicleInspectionQueryDTO" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from vehicle_inspection
+    <where>
+      <if test="inspectionNum != null and inspectionNum != ''">
+        and inspection_num = #{inspectionNum,jdbcType=VARCHAR}
+      </if>
+      <if test="inspectionAddr != null and inspectionAddr != ''">
+        and inspection_addr = #{inspectionAddr,jdbcType=VARCHAR}
+      </if>
+      <if test="license != null and license != ''">
+        and  vehicle_id in (select id from vehicle where license = #{license})
+      </if>
+      <if test="statusList != null and statusList.size() != 0">
+        and status in
+        <foreach item='status' collection='statusList' open='(' separator=',' close=')' >
+          #{status}
+        </foreach>
+      </if>
+    </where>
+  </select>
+</mapper>

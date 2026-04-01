@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tedu.vehicle.dao.VehicleRequestAuditMapper">
+    <resultMap id="BaseResultMap" type="com.tedu.vehicle.pojo.model.VehicleRequestAudit">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
+        <result column="start_time" jdbcType="TIMESTAMP" property="startTime"/>
+        <result column="end_time" jdbcType="TIMESTAMP" property="endTime"/>
+        <result column="image_path" jdbcType="VARCHAR" property="imagePath"/>
+        <result column="departure_addr" jdbcType="VARCHAR" property="departureAddr"/>
+        <result column="destination_addr" jdbcType="VARCHAR" property="destinationAddr"/>
+        <result column="reason" jdbcType="VARCHAR" property="reason"/>
+        <result column="remark" jdbcType="VARCHAR" property="remark"/>
+        <result column="audit_status" jdbcType="INTEGER" property="auditStatus"/>
+        <result column="vehicle_id" jdbcType="INTEGER" property="vehicleId"/>
+        <result property="rejectionReason" jdbcType="VARCHAR" column="rejection_reason"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, user_id, start_time, end_time, image_path, departure_addr, destination_addr, 
+    reason, remark, audit_status, vehicle_id, rejection_reason
+  </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from vehicle_request_audit
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <select id="selectByPrimaryKeyAndStatus"  resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from vehicle_request_audit
+        WHERE id IN
+        <foreach item="id" collection="requestId" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        <if test="auditStatus != null and auditStatus != ''">
+            AND audit_status = #{auditStatus,jdbcType=VARCHAR}
+        </if>
+
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from vehicle_request_audit
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+    <insert id="insert" parameterType="com.tedu.vehicle.pojo.model.VehicleRequestAudit" useGeneratedKeys="true"
+            keyProperty="id">
+    insert into vehicle_request_audit (id, user_id, start_time, 
+      end_time, image_path, departure_addr, 
+      destination_addr, reason, remark, 
+      audit_status, vehicle_id, rejection_reason)
+    values (#{id,jdbcType=INTEGER}, #{userId,jdbcType=INTEGER}, #{startTime,jdbcType=TIMESTAMP}, 
+      #{endTime,jdbcType=TIMESTAMP}, #{imagePath,jdbcType=VARCHAR}, #{departureAddr,jdbcType=VARCHAR}, 
+      #{destinationAddr,jdbcType=VARCHAR}, #{reason,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, 
+      #{auditStatus,jdbcType=INTEGER}, #{vehicleId,jdbcType=INTEGER}, #{rejectionReason,jdbcType=VARCHAR})
+  </insert>
+    <insert id="insertSelective" parameterType="com.tedu.vehicle.pojo.model.VehicleRequestAudit">
+        insert into vehicle_request_audit
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="userId != null">
+                user_id,
+            </if>
+            <if test="startTime != null">
+                start_time,
+            </if>
+            <if test="endTime != null">
+                end_time,
+            </if>
+            <if test="imagePath != null">
+                image_path,
+            </if>
+            <if test="departureAddr != null">
+                departure_addr,
+            </if>
+            <if test="destinationAddr != null">
+                destination_addr,
+            </if>
+            <if test="reason != null">
+                reason,
+            </if>
+            <if test="remark != null">
+                remark,
+            </if>
+            <if test="auditStatus != null">
+                audit_status,
+            </if>
+            <if test="vehicleId != null">
+                vehicle_id,
+            </if>
+            <if test="rejectionReason != null">
+                rejection_reason,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="userId != null">
+                #{userId,jdbcType=INTEGER},
+            </if>
+            <if test="startTime != null">
+                #{startTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="endTime != null">
+                #{endTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="imagePath != null">
+                #{imagePath,jdbcType=VARCHAR},
+            </if>
+            <if test="departureAddr != null">
+                #{departureAddr,jdbcType=VARCHAR},
+            </if>
+            <if test="destinationAddr != null">
+                #{destinationAddr,jdbcType=VARCHAR},
+            </if>
+            <if test="reason != null">
+                #{reason,jdbcType=VARCHAR},
+            </if>
+            <if test="remark != null">
+                #{remark,jdbcType=VARCHAR},
+            </if>
+            <if test="auditStatus != null">
+                #{auditStatus,jdbcType=INTEGER},
+            </if>
+            <if test="vehicleId != null">
+                #{vehicleId,jdbcType=INTEGER},
+            </if>
+            <if test="rejectionReason != null">
+                #{rejectionReason,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.tedu.vehicle.pojo.model.VehicleRequestAudit">
+        update vehicle_request_audit
+        <set>
+            <if test="userId != null">
+                user_id = #{userId,jdbcType=INTEGER},
+            </if>
+            <if test="startTime != null">
+                start_time = #{startTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="endTime != null">
+                end_time = #{endTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="imagePath != null">
+                image_path = #{imagePath,jdbcType=VARCHAR},
+            </if>
+            <if test="departureAddr != null">
+                departure_addr = #{departureAddr,jdbcType=VARCHAR},
+            </if>
+            <if test="destinationAddr != null">
+                destination_addr = #{destinationAddr,jdbcType=VARCHAR},
+            </if>
+            <if test="reason != null">
+                reason = #{reason,jdbcType=VARCHAR},
+            </if>
+            <if test="remark != null">
+                remark = #{remark,jdbcType=VARCHAR},
+            </if>
+            <if test="auditStatus != null">
+                audit_status = #{auditStatus,jdbcType=INTEGER},
+            </if>
+            <if test="vehicleId != null">
+                vehicle_id = #{vehicleId,jdbcType=INTEGER},
+            </if>
+            <if test="rejectionReason != null">rejection_reason = #{rejectionReason,jdbcType=VARCHAR},</if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.tedu.vehicle.pojo.model.VehicleRequestAudit">
+    update vehicle_request_audit
+    set user_id = #{userId,jdbcType=INTEGER},
+      start_time = #{startTime,jdbcType=TIMESTAMP},
+      end_time = #{endTime,jdbcType=TIMESTAMP},
+      image_path = #{imagePath,jdbcType=VARCHAR},
+      departure_addr = #{departureAddr,jdbcType=VARCHAR},
+      destination_addr = #{destinationAddr,jdbcType=VARCHAR},
+      reason = #{reason,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      audit_status = #{auditStatus,jdbcType=INTEGER},
+      vehicle_id = #{vehicleId,jdbcType=INTEGER},
+      rejection_reason = #{rejectionReason,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+
+    <update id="revoke" parameterType="java.lang.Integer">
+    update vehicle_request_audit
+    set
+      audit_status = 0
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+
+    <select id="selectByCondition" parameterType="com.tedu.vehicle.pojo.request.queryDto.VehicleRequestAuditQueryDTO"
+            resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from vehicle_request_audit
+        <where>
+
+            <if test="auditStatus != null ">
+                and audit_status = #{auditStatus,jdbcType=VARCHAR}
+            </if>
+            <if test="startDate != null">
+                <![CDATA[AND start_time >= #{startDate,jdbcType=TIMESTAMP}]]>
+            </if>
+            <if test="endDate != null">
+                <![CDATA[AND end_time <= #{endDate,jdbcType=TIMESTAMP}]]>
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByRequestId" parameterType="java.lang.Integer" resultMap="RequestApprovalUserAuditBaseResultMap">
+    SELECT a.*,b.*
+    FROM vehicle_approval_rela b
+    INNER JOIN vehicle_request_audit a  ON a.id = b.request_id
+    WHERE
+    a.id = #{id}
+    ORDER BY b.sort ASC
+
+  </select>
+
+    <resultMap id="RequestApprovalUserAuditBaseResultMap" type="com.tedu.vehicle.pojo.model.VehicleApprovalRelaAudit">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
+        <result column="start_time" jdbcType="TIMESTAMP" property="startTime"/>
+        <result column="end_time" jdbcType="TIMESTAMP" property="endTime"/>
+        <result column="image_path" jdbcType="VARCHAR" property="imagePath"/>
+        <result column="departure_addr" jdbcType="VARCHAR" property="departureAddr"/>
+        <result column="destination_addr" jdbcType="VARCHAR" property="destinationAddr"/>
+        <result column="reason" jdbcType="VARCHAR" property="reason"/>
+        <result column="remark" jdbcType="VARCHAR" property="remark"/>
+        <result column="user_approval_id" jdbcType="INTEGER" property="userApprovalId"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result property="rejectionReason" jdbcType="VARCHAR" column="rejection_reason"/>
+    </resultMap>
+
+    <select id="selectByAuditStatusVId" parameterType="com.tedu.vehicle.pojo.request.queryDto.VehicleAllocationQueryDTO"
+            resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM vehicle_request_audit
+        where
+        <if test="auditStatus != null ">
+            audit_status = #{auditStatus,jdbcType=VARCHAR}
+        </if>
+        <if test="idList != null and idList.size() > 0 ">
+            and
+            user_id in
+            <foreach item="id" collection="idList" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+
+    </select>
+
+
+</mapper>

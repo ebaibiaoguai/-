@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tedu.vehicle.dao.GeoFenceMapper">
+  <resultMap id="BaseResultMap" type="com.tedu.vehicle.pojo.model.GeoFence">
+    <id column="id" property="id" />
+    <result column="geofence_name" property="geoFenceName" />
+    <result column="geofence_state" property="geoFenceState" />
+    <result column="geofence_type" property="geoFenceType" />
+    <result column="vertexes" property="vertexes" />
+    <result column="geofence_length" property="geoFenceLength" />
+    <result column="createTime" property="createTime" />
+    <result column="createperson" property="createPerson" />
+    <result column="companyID" property="companyID" />
+    <result column="longitude" property="longitude" />
+    <result column="latitude" property="latitude" />
+    <result column="radius" property="radius" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+  id,geofence_name,geofence_state,geofence_type,vertexes,geofence_length,createTime,createperson,companyID,fence_id,longitude,latitude,radius
+  </sql>
+
+  <select id="pageQuery" parameterType="com.tedu.vehicle.pojo.request.queryDto.GeoFenceQueryDto" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from vehicle_geo_fence
+    <where>
+    <if test="geoFenceName != null and geoFenceName != ''">
+       and geofence_name like CONCAT('%',#{geoFenceName},'%')
+    </if>
+    <if test="geoFenceType != null and geoFenceType != ''">
+      and geofence_type = #{geoFenceType}
+    </if>
+    <if test="geoFenceState != null and geoFenceState != ''">
+      and geofence_state = #{geoFenceState}
+    </if>
+    </where>
+  </select>
+
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from vehicle_geo_fence
+    where id = #{id}
+  </delete>
+
+
+  <insert id="insertGeo" parameterType="com.tedu.vehicle.pojo.model.GeoInsert">
+    insert into  vehicle_geo_fence (
+    id,
+    geofence_name,
+    geofence_state,
+    geofence_type,
+    vertexes,
+    geofence_length,
+    createTime,
+    createperson,
+    companyID,
+    fence_id,
+    longitude,
+    latitude,
+    radius
+  )
+    values (
+    #{id},
+    #{geoFenceName},
+    #{geoFenceState},
+    #{geoFenceType},
+    #{vertexes},
+    #{geoFenceLength},
+    #{createTime},
+    #{createPerson},
+    #{companyID},
+    #{fence_id},
+    #{longitude},
+    #{latitude},
+    #{radius}
+  )
+  </insert>
+
+  <update id="updateGeoFenceState" parameterType="java.lang.String">
+    UPDATE vehicle_geo_fence
+    SET geofence_state =#{geoFenceState}
+    WHERE id = #{id}
+  </update>
+<!--     GeoFence selectBygeoFenceid(String id);-->
+  <select id="selectBygeoFenceid" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from vehicle_geo_fence
+    where id = #{id,jdbcType=VARCHAR}
+  </select>
+
+  <update id="updateGeoFence" parameterType="com.tedu.vehicle.pojo.request.requestDto.GeoInsetDTO">
+  UPDATE vehicle_geo_fence
+  SET
+    geofence_name = #{geoFenceName},
+    geofence_state = #{geoFenceState}
+  WHERE id = #{uid}
+</update>
+
+</mapper>
